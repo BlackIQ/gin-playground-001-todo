@@ -3,6 +3,7 @@ export interface TodoInterface {
   title: string;
   details: string;
   isDone: boolean;
+  userId: string;
 }
 
 export interface CreateTodoInterface {
