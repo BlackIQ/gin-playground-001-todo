@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8008/api",
-  // baseURL: "/api",
+  // baseURL: "http://localhost:8008/api",
+  baseURL: "/api",
   timeout: 5000,
   withCredentials: true,
   headers: {
