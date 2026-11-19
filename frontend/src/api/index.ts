@@ -4,6 +4,7 @@ const api = axios.create({
   baseURL: "http://localhost:8008/api",
   // baseURL: "/api",
   timeout: 5000,
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },

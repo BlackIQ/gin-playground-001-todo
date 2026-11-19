@@ -9,13 +9,13 @@ import type {
 const baseURL = "/auth";
 
 export async function register(data: SignupRequest): Promise<TokenResponse> {
-  const response = await API.post<TokenResponse>(`${baseURL}/register`, data);
+  const response = await API.post<TokenResponse>(`${baseURL}/signup`, data);
 
   return response.data;
 }
 
 export async function login(data: SigninRequest): Promise<TokenResponse> {
-  const response = await API.post<TokenResponse>(`${baseURL}/login`, data);
+  const response = await API.post<TokenResponse>(`${baseURL}/signin`, data);
 
   return response.data;
 }
