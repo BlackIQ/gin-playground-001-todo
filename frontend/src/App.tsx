@@ -7,7 +7,16 @@ import TodoCard from "./components/todo.card";
 import CreateModal from "./components/create.modal";
 import UpdateModal from "./components/update.modal";
 
+import { useAuth } from "./contexts/auth.context";
+
+import LoginPage from "./pages/index";
+import RegisterPage from "./pages/register";
+
 function App() {
+  const { isAuthenticated, logout } = useAuth();
+
+  const [authPage, setAuthPage] = useState<"login" | "register">("login");
+
   const [todos, setTodos] = useState<TodoInterface[]>([]);
   const [currentTodo, setCurrentTodo] = useState<TodoInterface | null>(null);
 
@@ -38,9 +47,27 @@ function App() {
     setOpenUpdate(true);
   };
 
+  // useEffect(() => {
+  //   getTodos();
+  // }, []);
+
   useEffect(() => {
-    getTodos();
-  }, []);
+    if (isAuthenticated) {
+      setLoading(true);
+      getTodos();
+    } else {
+      setTodos([]);
+      setLoading(false);
+    }
+  }, [isAuthenticated]);
+
+  if (!isAuthenticated) {
+    return authPage === "login" ? (
+      <LoginPage onRegister={() => setAuthPage("register")} />
+    ) : (
+      <RegisterPage onLogin={() => setAuthPage("login")} />
+    );
+  }
 
   return (
     <div className="container py-4">
@@ -70,13 +97,20 @@ function App() {
         </div>
       ) : (
         <>
-          <div className="mb-4">
-            <button
-              className="btn btn-primary"
-              onClick={() => setOpenCreate(true)}
-            >
-              + New Todo
-            </button>
+          <div className="d-flex justify-content-between align-items-center mb-5">
+            <div>
+              <button
+                className="btn btn-primary"
+                onClick={() => setOpenCreate(true)}
+              >
+                + New Todo
+              </button>
+            </div>
+            <div>
+              <button className="btn btn-danger" onClick={logout}>
+                Logout
+              </button>
+            </div>
           </div>
 
           {todos.length === 0 ? (
