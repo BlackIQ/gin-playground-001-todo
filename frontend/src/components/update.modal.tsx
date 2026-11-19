@@ -1,6 +1,6 @@
 import type React from "react";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 
 import { updateTodo } from "../api/todo";
@@ -60,6 +60,13 @@ function UpdateModal({
     }
     return null;
   };
+
+  useEffect(() => {
+    resetUpdate({
+      title: currentTodo.title,
+      details: currentTodo.details,
+    });
+  }, [currentTodo]);
 
   return (
     <>
