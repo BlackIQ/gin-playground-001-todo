@@ -1,7 +1,6 @@
 package main
 
 import (
-	"embed"
 	"fmt"
 	"log"
 
@@ -9,9 +8,6 @@ import (
 	"gin-basics/internal/inits"
 	"gin-basics/internal/router"
 )
-
-//go:embed all:frontend/dist
-var distFS embed.FS
 
 func init() {
 	inits.LoadEnv()
@@ -21,7 +17,7 @@ func init() {
 func main() {
 	cfg := config.GetConfig()
 
-	r := router.SetupRouter(&distFS)
+	r := router.SetupRouter()
 
 	addr := fmt.Sprintf("0.0.0.0:%v", cfg.Port)
 
