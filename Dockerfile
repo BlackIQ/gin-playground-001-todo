@@ -1,5 +1,5 @@
-# BUILD Stage
-FROM golang:1.26-trixie AS build
+# Backend
+FROM golang:1.27.4-trixie AS backend-builder
 
 WORKDIR /app
 
@@ -9,21 +9,21 @@ RUN go mod download
 
 COPY . .
 
-RUN go build -mod=readonly -o /app/gin-basics .
+RUN go build -o /out/application .
 
+# Runtime
+FROM debian:trixie-slim AS runtime
 
-# PRODUCTION Stage
-FROM debian:trixie-slim AS production
+RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin appuser \
+    && mkdir -p /app /data \
+    && chown -R appuser:appuser /app /data
 
 WORKDIR /app
 
-RUN mkdir -p /app/data
+COPY --from=backend-builder /out/application /app/application
 
-COPY --from=build /app/gin-basics /app/gin-basics
+ENV GIN_MODE=release
 
-EXPOSE 8080
+USER appuser
 
-ENV PORT=8080
-ENV DB_PATH=/app/data/go.db
-
-ENTRYPOINT ["/app/gin-basics"]
+ENTRYPOINT ["/app/application"]
