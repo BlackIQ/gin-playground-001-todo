@@ -4,8 +4,8 @@ import (
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 
-	"gin-basics/internal/handlers"
-	"gin-basics/internal/middlewares"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/handlers"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/middlewares"
 )
 
 func SetupRouter() *gin.Engine {

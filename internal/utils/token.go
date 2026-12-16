@@ -6,7 +6,7 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
-	"gin-basics/internal/config"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/config"
 )
 
 func GenerateJWT(userID string) (string, error) {

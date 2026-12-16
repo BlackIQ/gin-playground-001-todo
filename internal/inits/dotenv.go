@@ -1,8 +1,9 @@
 package inits
 
 import (
-	"gin-basics/internal/config"
 	"log"
+
+	"github.com/BlackIQ/gin-playground-001-todo/internal/config"
 
 	"github.com/joho/godotenv"
 )

@@ -8,9 +8,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"gin-basics/internal/database"
-	"gin-basics/internal/models"
-	"gin-basics/internal/utils"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/database"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/models"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/utils"
 )
 
 func AuthMiddleware() gin.HandlerFunc {
