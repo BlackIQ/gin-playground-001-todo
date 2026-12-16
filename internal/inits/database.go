@@ -1,7 +1,7 @@
 package inits
 
 import (
-	"gin-basics/internal/database"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/database"
 )
 
 func ConnectDatabase() {

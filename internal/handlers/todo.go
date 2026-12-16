@@ -8,9 +8,9 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	"gin-basics/internal/database"
-	"gin-basics/internal/dto"
-	"gin-basics/internal/models"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/database"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/dto"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/models"
 )
 
 func AllTodos(c *gin.Context) {

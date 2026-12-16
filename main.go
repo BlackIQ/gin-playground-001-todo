@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"log"
 
-	"gin-basics/internal/config"
-	"gin-basics/internal/inits"
-	"gin-basics/internal/router"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/config"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/inits"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/router"
 )
 
 //go:embed all:frontend/dist

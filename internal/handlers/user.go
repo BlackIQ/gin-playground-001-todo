@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"gin-basics/internal/models"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/models"
 )
 
 func Me(c *gin.Context) {

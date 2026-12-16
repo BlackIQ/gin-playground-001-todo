@@ -8,10 +8,10 @@ import (
 	"github.com/google/uuid"
 	"gorm.io/gorm"
 
-	"gin-basics/internal/database"
-	"gin-basics/internal/dto"
-	"gin-basics/internal/models"
-	"gin-basics/internal/utils"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/database"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/dto"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/models"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/utils"
 )
 
 func Signup(c *gin.Context) {

@@ -6,8 +6,8 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 
-	"gin-basics/internal/config"
-	"gin-basics/internal/models"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/config"
+	"github.com/BlackIQ/gin-playground-001-todo/internal/models"
 )
 
 var db *gorm.DB
