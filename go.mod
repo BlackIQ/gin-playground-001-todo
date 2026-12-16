@@ -1,4 +1,4 @@
-module gin-basics
+module github.com/BlackIQ/gin-playground-001-todo
 
 go 1.27.4
 
