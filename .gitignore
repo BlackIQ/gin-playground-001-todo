@@ -7,3 +7,5 @@ vendor
 go.db
 
 out
+
+.idea
